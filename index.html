@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<style>
+body {
+        text-align: center;
+        background-image:url('https://wallpapershome.com/images/pages/pic_h/27516.jpg');
+        font-family: Arial, sans-serif;
+        margin:0;
+        height:100vh;
+        display:flex;
+        color:crimson;
+        text-align:center;
+        justify-content: center;
+        align-items: center;
+    }
+    input, select,div{
+        margin: 10px;
+        padding: 5px;
+        font-size: 16px;
+    }
+    button{
+        font-size: 25px;
+        background-color: crimson;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor:pointer;
+    }
+    .container
+    {
+    background-color:beige;
+    text-align: left;
+    padding:20px;
+    max-width:400px;
+    width:100%;
+    border-radius: 5px;
+    }
+    h1{
+        color:blue;
+        size:50px;
+    }
+    h2{
+        color:green
+    }
+
+</style>
+<body>
+    <div class="container">
+    <h1>Simple Unit Converter</h1>
+    <input type="number" id="value" placeholder="Enter a value">
+    <select id="type">
+        <option value="Select Conversion Type">Select Conversion Type</option>
+        <option value="km->m">km->m</option>
+        <option value="m->km">m->km</option>
+        <option value="°celsius->°F">°celsius->°F</option>
+        <option value="°F->°celsius">°F->°celsius</option>
+        <option value="Dollar($)->rupees">Dollar($)->rupees</option>
+        <option value="rupees->Dollar($)">rupees->Dollar($)</option>
+        <option value="cm->m">cm->m</option>
+        <option value="m->cm">m->cm</option>
+        <option value="lit->ml">lit->ml</option>
+        <option value="ml->lit">ml->lit</option>
+    </select> 
+    <button type="button" onclick="Convert()">Convert</button>
+    <h2 id="result"></h2>
+    <h2 id="Formula"></h2>
+</body>
+<script>
+    function Convert()
+    {
+        let inputValue=document.getElementById("value").value;
+         let type=document.getElementById("type").value;
+        let result;
+     if(inputValue=="")
+    {
+        alert("Please enter a valid number");
+        return;
+    }
+    
+      else  if(inputValue<0)
+        {
+            alert("Please enter a valid positive number");
+            return;
+        }
+    else if(type=="km->m")
+    {
+        result=(inputValue*1000).toFixed(2)+ "m";
+        Formula="1 km=1000 m";
+        document.getElementById("Formula").innerText="Formula:"+Formula;
+    }
+    else if(type=="m->km")
+    {
+        result=(inputValue/1000).toFixed(2)+ "km";
+        Formula=" 1 m=1/1000 km";
+        document.getElementById("Formula").innerText="Formula:"+Formula;
+    }
+    else if(type=="°celsius->°F")
+    {
+        result=(inputValue*9/5+32).toFixed(2)+"°F";
+        Formula= "Fahrenheit=((degree celsius * 9/5) +32)";
+        document.getElementById("Formula").innerText="Formula:"+Formula;
+    }
+    else if(type=="°F->°celsius")
+    {
+        result=(inputValue-32*5/9).toFixed(2)+"°celsius";
+        Formula="Celsius=((degree Fahrenheit -32) * 5/9)";
+        document.getElementById("Formula").innerText="Formula:"+Formula;
+    }
+    else if(type=="Dollar($)->rupees")
+    {
+        result=(inputValue*83).toFixed(2)+" rupees";
+        Formula = "1 USD=83 INR";
+        document.getElementById("Formula").innerText="Formula:" + Formula;
+    }
+    else if(type=="rupees->Dollar($)")
+    {
+        result=(inputValue/83).toFixed(2)+" Dollar($)";
+        Formula = "1 USD=83 INR";
+        document.getElementById("Formula").innerText="Formula:" + Formula;
+    }
+    else if(type=="cm->m")
+    {
+        result=(inputValue/100).toFixed(2)+ "m";
+        Formula="1 cm=1/100 m";
+        document.getElementById("Formula").innerText="Formula:"+Formula;
+    }
+    else if(type=="m->cm")
+    {
+        result=(inputValue*100).toFixed(2)+ "cm";
+        Formula="1 m=100 cm";
+        document.getElementById("Formula").innerText="Formula:"+Formula;
+    }
+    else if(type=="lit->ml")
+    {
+        result=(inputValue*1000).toFixed(2)+" ml";
+        Formula="1 lit=1000 ml";
+        document.getElementById("Formula").innerText="Formula:"+Formula;
+    }
+    else if(type=="ml->lit")
+    {
+        result=(inputValue/1000).toFixed(2)+" lit";
+        Formula="1 ml=1/1000 lit";
+        document.getElementById("Formula").innerText="Formula:"+Formula;
+    }
+    document.getElementById("result").innerText="result:" + result;
+    }
+</script>
+</div>
+</body>
+</html>
